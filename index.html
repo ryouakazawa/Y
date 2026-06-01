@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter For You</title>
+
+<style>
+
+/* ==========================
+   LOCAL FONT
+========================== */
+@font-face {
+    font-family: 'AlexBrush';
+    src: url('AlexBrush-Regular.ttf') format('truetype');
+}
+
+/* ==========================
+   RESET
+========================== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'AlexBrush', cursive;
+}
+
+/* ==========================
+   BODY
+========================== */
+body{
+    background:#f7ead7;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    padding:20px;
+}
+
+/* ==========================
+   GIFT SCREEN
+========================== */
+#giftBox{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+}
+
+/* GIF retains original size */
+.gift-gif{
+    margin-bottom:20px;
+}
+
+/* BIG GIFT */
+.gift{
+    font-size:220px;
+    cursor:pointer;
+    transition:0.3s;
+    animation:bounce 1.5s infinite;
+}
+
+.gift:hover{
+    transform:scale(1.08);
+}
+
+.tap-text{
+    font-size:40px;
+    color:#5a3e2b;
+}
+
+/* ==========================
+   LETTER
+========================== */
+.letter{
+    display:none;
+
+    width:90%;
+    max-width:750px;
+
+    height:75vh;
+
+    overflow-y:auto;
+
+    background:#fff8ec;
+
+    padding:40px;
+
+    border-radius:20px;
+
+    box-shadow:
+    0 15px 40px rgba(0,0,0,.25);
+
+    color:#4b2e1f;
+
+    font-size:34px;
+
+    line-height:1.7;
+
+    animation:openLetter .8s ease forwards;
+}
+
+#letterText{
+    white-space:pre-wrap;
+}
+
+.cursor{
+    display:inline-block;
+    width:3px;
+    height:32px;
+    background:#4b2e1f;
+    margin-left:4px;
+    animation:blink .8s infinite;
+}
+
+/* ==========================
+   SCROLLBAR
+========================== */
+.letter::-webkit-scrollbar{
+    width:8px;
+}
+
+.letter::-webkit-scrollbar-thumb{
+    background:#c9b08c;
+    border-radius:10px;
+}
+
+/* ==========================
+   ANIMATIONS
+========================== */
+@keyframes bounce{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-12px);
+    }
+}
+
+@keyframes openLetter{
+    from{
+        opacity:0;
+        transform:scale(.5);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+@keyframes blink{
+    50%{
+        opacity:0;
+    }
+}
+
+/* ==========================
+   MOBILE
+========================== */
+@media(max-width:768px){
+
+    .gift{
+        font-size:140px;
+    }
+
+    .tap-text{
+        font-size:28px;
+    }
+
+    .letter{
+        width:95%;
+        height:80vh;
+        font-size:24px;
+        padding:25px;
+    }
+
+    .cursor{
+        height:24px;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ==========================
+     GIFT SCREEN
+========================== -->
+<div id="giftBox">
+
+    <!-- GIF ABOVE GIFT -->
+    <img src="cat heart.gif"
+         class="gift-gif"
+         alt="Animation">
+
+    <!-- CLICKABLE GIFT -->
+    <div class="gift" id="gift">
+        🎁
+    </div>
+
+    <div class="tap-text">
+        Click the gift
+    </div>
+
+</div>
+
+<!-- ==========================
+     LETTER
+========================== -->
+<div class="letter" id="letter">
+
+    <span id="letterText"></span>
+    <span class="cursor"></span>
+
+</div>
+
+<script>
+
+/* ==========================
+   CUSTOM LETTER
+========================== */
+
+const message = `My dearest Czin,
+
+I know the week is hectic. I just want you to know that I am here for you and would be happy to assist where I can.
+While I understand that there are things that aren't working out in our favor, trust that no matter what, I am proud of you.
+
+You don't need to worry about me feeling neglected, I understand you have things to do. Even if there is something, trust that I will come to you first and lay it all out so we can talk about it. :)
+
+I love you Czin and I miss you everyday. 
+
+I need you to know that better days are coming. Ya feel?! 
+
+You got this! I'm here. You're no longer alone. Okay? See you soon!
+
+Always,
+
+Mac ❤️`;
+
+/* ==========================
+   YOUTUBE LINK
+========================== */
+
+const youtubeLink =
+"https://www.youtube.com/watch?v=GQAOrCOknCY";
+
+/* ==========================
+   SETTINGS
+========================== */
+
+let index = 0;
+let typingSpeed = 50;
+
+/* ==========================
+   ELEMENTS
+========================== */
+
+const gift = document.getElementById("gift");
+const giftBox = document.getElementById("giftBox");
+
+const letter = document.getElementById("letter");
+const letterText = document.getElementById("letterText");
+
+/* ==========================
+   OPEN LETTER
+========================== */
+
+gift.addEventListener("click", () => {
+
+    giftBox.style.display = "none";
+
+    letter.style.display = "block";
+
+    typeWriter();
+
+});
+
+/* ==========================
+   TYPEWRITER
+========================== */
+
+function typeWriter(){
+
+    if(index < message.length){
+
+        const char = message.charAt(index);
+
+        if(char === "\n"){
+            letterText.innerHTML += "<br>";
+        }else{
+            letterText.innerHTML += char;
+        }
+
+        /* AUTO SCROLL */
+        requestAnimationFrame(() => {
+            letter.scrollTop = letter.scrollHeight;
+        });
+
+        index++;
+
+        setTimeout(typeWriter, typingSpeed);
+
+    }else{
+
+        setTimeout(() => {
+            window.location.href = youtubeLink;
+        }, 25000);
+
+    }
+}
+
+</script>
+
+</body>
+</html>
